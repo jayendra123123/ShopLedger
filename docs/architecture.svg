@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">ShopLedger application architecture</title>
+  <desc id="desc">Architecture of the ShopLedger browser UI, Express server, routers, library modules, configuration, JSON database, and numbered order placement flow.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#64748b"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#172033}
+      .title{font-size:26px;font-weight:700}.subtitle{font-size:14px;fill:#526176}
+      .heading{font-size:15px;font-weight:700;fill:#334155}.label{font-size:13px;font-weight:700}
+      .body{font-size:12px;fill:#475569}.small{font-size:12px;fill:#64748b}
+      .card{fill:#fff;stroke:#cbd5e1;stroke-width:1.4}.focus{fill:#fff4e8;stroke:#e58b35;stroke-width:2}
+      .soft{fill:#f4f7fb;stroke:#cbd5e1;stroke-width:1.4}.flow{fill:#eef6ff;stroke:#8bb7e6;stroke-width:1.4}
+      .line{fill:none;stroke:#64748b;stroke-width:1.7;marker-end:url(#arrow)}
+      .dash{fill:none;stroke:#94a3b8;stroke-width:1.5;stroke-dasharray:5 4;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="800" fill="#f8fafc"/>
+  <text x="32" y="42" class="title">ShopLedger | Application Architecture</text>
+  <text x="32" y="66" class="subtitle">Browser POS, Express API, business modules, and JSON-backed records</text>
+
+  <!-- Architecture map -->
+  <rect x="28" y="88" width="1144" height="376" rx="14" fill="#ffffff" stroke="#d8e0ea"/>
+  <text x="48" y="116" class="heading">SYSTEM MAP</text>
+
+  <rect x="48" y="138" width="196" height="114" rx="10" class="soft"/>
+  <text x="64" y="164" class="label">Browser UI · public/</text>
+  <text x="64" y="187" class="body">index.html · js/app.js</text>
+  <text x="64" y="207" class="body">css/style.css</text>
+  <text x="64" y="231" class="small">POS, order history, Khata, audit</text>
+
+  <rect x="292" y="138" width="184" height="114" rx="10" class="soft"/>
+  <text x="310" y="164" class="label">server.js</text>
+  <text x="310" y="187" class="body">Express app + static UI</text>
+  <text x="310" y="207" class="body">Mounts all /api routers</text>
+  <text x="310" y="231" class="small">GET /orders/:id/invoice</text>
+
+  <path d="M244 195 H288" class="line"/>
+  <text x="247" y="182" class="small">HTTP</text>
+
+  <rect x="530" y="130" width="320" height="188" rx="10" class="card"/>
+  <text x="550" y="156" class="label">routes/ · mounted at /api</text>
+  <text x="550" y="182" class="body">products.js — /products, /coupons</text>
+  <text x="550" y="205" class="body">orders.js — GET/POST /orders, cancel</text>
+  <text x="550" y="228" class="body">customers.js — /customers, settle</text>
+  <text x="550" y="251" class="body">reports.js — dashboard, GST recon,</text>
+  <text x="550" y="269" class="body">pricing preview, admin export</text>
+  <text x="550" y="298" class="small">Order router handles POST /orders</text>
+  <path d="M476 195 H526" class="line"/>
+
+  <rect x="900" y="136" width="236" height="100" rx="10" class="soft"/>
+  <text x="918" y="162" class="label">config.js</text>
+  <text x="918" y="185" class="body">Shop, GST/HSN slabs, coupons,</text>
+  <text x="918" y="205" class="body">port, inventory defaults, admin key</text>
+  <path d="M850 170 H896" class="dash"/>
+
+  <rect x="900" y="270" width="236" height="74" rx="10" class="soft"/>
+  <text x="918" y="296" class="label">data/db.json</text>
+  <text x="918" y="320" class="body">Products · orders · customers · ledger</text>
+
+  <rect x="292" y="286" width="558" height="151" rx="10" class="card"/>
+  <text x="310" y="312" class="label">lib/ · business logic</text>
+  <text x="310" y="337" class="body">store.js · read / write JSON       orders.js · add / get / cancel / list</text>
+  <text x="310" y="359" class="body">pricing.js · subtotal / computeTotals       tax.js · HSN GST / CGST-SGST</text>
+  <text x="310" y="381" class="body">coupons.js · validate / calculateDiscount       inventory.js · find / check / reserve</text>
+  <text x="310" y="403" class="body">ledger.js · Khata / settlement       reports.js · dashboard / reconciliation</text>
+  <text x="310" y="425" class="body">dates.js · date helpers</text>
+  <path d="M642 252 V280" class="line"/>
+  <path d="M850 364 H896" class="line"/>
+  <text x="851" y="353" class="small">store.js</text>
+
+  <rect x="48" y="286" width="196" height="112" rx="10" class="focus"/>
+  <text x="66" y="312" class="label">lib/invoice.js</text>
+  <text x="66" y="336" class="body">computeInvoiceFigures()</text>
+  <text x="66" y="357" class="body">render() → printable HTML</text>
+  <text x="66" y="382" class="small">Ticket focus · recalculates totals</text>
+  <path d="M384 252 V276 H246 V340 H240" class="dash"/>
+  <text x="252" y="270" class="small">invoice route in server.js</text>
+
+  <rect x="900" y="370" width="236" height="62" rx="10" class="focus"/>
+  <text x="918" y="395" class="label">Legend · highlighted</text>
+  <text x="918" y="418" class="body">Invoice module in ticket focus</text>
+
+  <!-- Numbered order flow -->
+  <rect x="28" y="482" width="1144" height="286" rx="14" fill="#ffffff" stroke="#d8e0ea"/>
+  <text x="48" y="511" class="heading">ORDER PLACEMENT · NUMBERED REQUEST PATH</text>
+  <text x="48" y="534" class="small">POST /api/orders · labels below name verified handlers/functions</text>
+
+  <g>
+    <rect x="48" y="558" width="246" height="78" rx="10" class="flow"/>
+    <circle cx="72" cy="583" r="15" fill="#2563eb"/><text x="68" y="588" font-size="13" font-weight="700" fill="#fff">1</text>
+    <text x="96" y="582" class="label">Browser submits cart</text>
+    <text x="96" y="606" class="body">public/js/app.js · place handler</text>
+
+    <rect x="330" y="558" width="246" height="78" rx="10" class="flow"/>
+    <circle cx="354" cy="583" r="15" fill="#2563eb"/><text x="350" y="588" font-size="13" font-weight="700" fill="#fff">2</text>
+    <text x="378" y="582" class="label">Resolve products + qty</text>
+    <text x="378" y="606" class="body">routes/orders.js · POST /orders</text>
+
+    <rect x="612" y="558" width="246" height="78" rx="10" class="flow"/>
+    <circle cx="636" cy="583" r="15" fill="#2563eb"/><text x="632" y="588" font-size="13" font-weight="700" fill="#fff">3</text>
+    <text x="660" y="582" class="label">Check available stock</text>
+    <text x="660" y="606" class="body">inventory.check()</text>
+
+    <rect x="894" y="558" width="246" height="78" rx="10" class="flow"/>
+    <circle cx="918" cy="583" r="15" fill="#2563eb"/><text x="914" y="588" font-size="13" font-weight="700" fill="#fff">4</text>
+    <text x="942" y="582" class="label">Check coupon + total</text>
+    <text x="942" y="606" class="body">coupons.validate() · pricing.computeTotals()</text>
+
+    <path d="M294 597 H326" class="line"/><path d="M576 597 H608" class="line"/><path d="M858 597 H890" class="line"/>
+
+    <rect x="48" y="664" width="246" height="78" rx="10" class="flow"/>
+    <circle cx="72" cy="689" r="15" fill="#2563eb"/><text x="68" y="694" font-size="13" font-weight="700" fill="#fff">5</text>
+    <text x="96" y="688" class="label">Charge Khata if selected</text>
+    <text x="96" y="712" class="body">ledger.chargeOrderToKhata()</text>
+
+    <rect x="330" y="664" width="246" height="78" rx="10" class="flow"/>
+    <circle cx="354" cy="689" r="15" fill="#2563eb"/><text x="350" y="694" font-size="13" font-weight="700" fill="#fff">6</text>
+    <text x="378" y="688" class="label">Deduct stock + add order</text>
+    <text x="378" y="712" class="body">inventory.reserve() · orders.add()</text>
+
+    <rect x="612" y="664" width="246" height="78" rx="10" class="flow"/>
+    <circle cx="636" cy="689" r="15" fill="#2563eb"/><text x="632" y="694" font-size="13" font-weight="700" fill="#fff">7</text>
+    <text x="660" y="688" class="label">Audit + persist</text>
+    <text x="660" y="712" class="body">store.appendAudit() · store.write()</text>
+
+    <rect x="894" y="664" width="246" height="78" rx="10" class="focus"/>
+    <text x="912" y="688" class="label">Invoice follows separately</text>
+    <text x="912" y="711" class="body">server.js → invoice.render(order)</text>
+
+    <path d="M1017 636 V650 H171 V660" class="line"/>
+    <path d="M294 703 H326" class="line"/><path d="M576 703 H608" class="line"/><path d="M858 703 H890" class="dash"/>
+  </g>
+</svg>
